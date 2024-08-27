@@ -11,6 +11,7 @@ deployment:
     URL: "s3://website-sk?endpoint=https://s3.nl-ams.scw.cloud&region=nl-ams"
 
 Paginate: 3
+enableRobotsTXT: true
 
 markup:
   goldmark:
@@ -128,6 +129,8 @@ params:
       enable: true
       title: "Here are a few technologies I've been working with recently:"
       items:
+        - "ceph"
+        - "puppet"
         - "terraform"
         - "ansible"
         - "AWS services"
@@ -143,10 +146,10 @@ params:
     enable: true
     # title: "Custom Name"
     items:
-      - job: "Infrastructure Architect"
-        company: "cc cloud GmbH"
-        companyUrl: "https://codecentric.cloud"
-        date: "Aug 2018 - Present"
+      - job: "Ceph Engineer"
+        company: "adyen N.V"
+        companyUrl: "https://adyen.com"
+        date: "April 2023 - Present"
         featuredLink:
           enable: false
           url: "https://example.com"
@@ -154,11 +157,27 @@ params:
           enable: false
           content: I worked as a software developer for more than one year in Amazon.
         content: |
-          I am currently working as an infrastructure architet at cc cloud GmbH (subsidiary of codecentric AG) and responsible for all their infrastructure needs.
-         
-          From creating a fully automated Atlassian as a service solution to maintaining the network infrastructure or managing the SSO system everything is possible. All this while also being available to be a helpful colleague if any of the employees need help with anything. 
-
-          cc cloud challanges me everyday to learn new skills and improve my existing skills, not a single day is like the day before.
+          I work as a Ceph Engineer at Adyen, where I am responsible for designing and maintaining highly available, scalable storage systems.
+          
+          From architecting cross-datacenter replication strategies for Ceph clusters to managing the needs of hundreds of S3 users, I ensure our distributed storage infrastructure remains robust and efficient. This includes overseeing the health and performance of multi-petabyte Ceph clusters, fine-tuning configurations, and staying on top of evolving challenges.
+          
+          Adyen consistently pushes me to expand my expertise and adapt to new complexities.
+      - job: "Infrastructure Architect"
+        company: "cc cloud GmbH"
+        companyUrl: "https://codecentric.cloud"
+        date: "Aug 2018 - 2023"
+        featuredLink:
+          enable: false
+          url: "https://example.com"
+        info:
+          enable: false
+          content: I worked as a software developer for more than one year in Amazon.
+        content: |
+          I served as an Infrastructure Architect at cc cloud GmbH, a subsidiary of codecentric AG, where I was responsible for overseeing the full range of infrastructure needs.
+          
+          This role encompassed a diverse array of tasks, from designing and implementing a fully automated Atlassian-as-a-Service solution to managing network infrastructure and administering the SSO system. My responsibilities also extended to providing support and guidance to colleagues whenever needed.
+          
+          At cc cloud, I was consistently challenged to acquire new skills and refine existing ones. The dynamic nature of the environment ensured that each day presented unique challenges and opportunities for growth.
       - job: "System administrator"
         company: "METRO SYSTEMS GmbH"
         companyUrl: "https://metrosystems.net"
@@ -277,6 +296,8 @@ params:
     btnName: Mail me
 
   footer:
-    recentPosts: false
+  footer:
+    recentPosts:
+      enable: false
     socialNetworks:
       linkedin: https://www.linkedin.com/in/sebastian-krolzik/
