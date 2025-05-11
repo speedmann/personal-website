@@ -58,7 +58,7 @@ jobs:
           local-dir: ./public/
           server-dir: /krolzik.eu/httpdocs/
       - name: Copy files via SSH
-        uses: mdallasanta/ssh-scp-deploy@{version}
+        uses: mdallasanta/ssh-scp-deploy@v1.2.0
         with:
           local: './public/'                                                  # Local file path - REQUIRED false - DEFAULT ./
           remote: './html/'                                                 # Remote file path - REQUIRED false - DEFAULT ~/
