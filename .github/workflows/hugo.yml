@@ -60,8 +60,9 @@ jobs:
       - name: Copy files via SSH
         uses: mdallasanta/ssh-scp-deploy@v1.2.0
         with:
-          local: './public/'                                                  # Local file path - REQUIRED false - DEFAULT ./
+          local: './public/*'                                                  # Local file path - REQUIRED false - DEFAULT ./
           remote: './html/'                                                 # Remote file path - REQUIRED false - DEFAULT ~/
           host: ${{secrets.SSH_HOST}}                                      # Remote server address - REQUIRED true
           user: ${{secrets.SSH_USER}}                                      # Remote server user - REQUIRED true
           key: ${{secrets.SSH_KEY}}                                        # Remote server private key - REQUIRED at least one of "password" or "key" 
+          scp_options: -v                                              # Flags to use during scp - REQUIRED false - DEFAULT ''
