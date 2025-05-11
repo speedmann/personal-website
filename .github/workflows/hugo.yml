@@ -58,10 +58,10 @@ jobs:
           local-dir: ./public/
           server-dir: /krolzik.eu/httpdocs/
       - name: Copy files via SSH
-        uses: appleboy/scp-action@v1
+        uses: mdallasanta/ssh-scp-deploy@{version}
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          source: "./public/"
-          target: "./html/"
+          local: './public/'                                                  # Local file path - REQUIRED false - DEFAULT ./
+          remote: './html/'                                                 # Remote file path - REQUIRED false - DEFAULT ~/
+          host: ${{secrets.SSH_HOST}}                                      # Remote server address - REQUIRED true
+          user: ${{secrets.SSH_USER}}                                      # Remote server user - REQUIRED true
+          key: ${{secrets.SSH_KEY}}                                        # Remote server private key - REQUIRED at least one of "password" or "key" 
