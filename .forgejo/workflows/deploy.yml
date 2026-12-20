@@ -24,16 +24,17 @@ jobs:
       - name: Build and deploy
         env:
           EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.number }}
         run: |
           LOG="$PWD/deploy.log"
           rc=0
           bash -e -c '
             cd src
             if [ "$EVENT" = "pull_request" ]; then
-              hugo --minify --baseURL https://beta.krolzik.eu
+              hugo --minify --baseURL "https://beta.krolzik.eu/pr-$PR/"
               printf "User-agent: *\nDisallow: /\n" > public/robots.txt
-              rsync -a --delete public/ /var/www/beta.krolzik.eu/
-              echo "preview deployed to https://beta.krolzik.eu/"
+              rsync -a --delete public/ "/var/www/beta.krolzik.eu/pr-$PR/"
+              echo "preview deployed to https://beta.krolzik.eu/pr-$PR/"
             else
               hugo --minify --baseURL https://krolzik.eu
               rsync -a --delete public/ /var/www/krolzik.eu/
@@ -49,7 +50,7 @@ jobs:
           PR: ${{ github.event.number }}
           SHA: ${{ github.sha }}
         run: |
-          printf '{"body":"Preview: https://beta.krolzik.eu/ (commit %s)"}' "${SHA:0:7}" > comment.json
+          printf '{"body":"Preview: https://beta.krolzik.eu/pr-%s/ (commit %s)"}' "$PR" "${SHA:0:7}" > comment.json
           curl -sS -X POST -H "Authorization: token $TOKEN" -H "Content-Type: application/json" \
             --data-binary @comment.json \
             "https://git.b8.lv/api/v1/repos/speedmann/personal-website/issues/$PR/comments"
