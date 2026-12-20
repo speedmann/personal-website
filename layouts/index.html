@@ -25,6 +25,7 @@
       <div class="links">
         <a href="mailto:{{ hugo.Data.resume.email }}">{{ hugo.Data.resume.email }}</a>
         <a href="{{ hugo.Data.resume.linkedin }}">LinkedIn</a>
+        <a class="resume" href="{{ strings.TrimPrefix "/" hugo.Data.resume.resume | relURL }}">Resume (PDF)</a>
       </div>
     </aside>
 

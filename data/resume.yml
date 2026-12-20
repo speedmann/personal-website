@@ -4,6 +4,7 @@ company: "Adyen"
 location: "Randstad region, the Netherlands"
 email: "website@krolzik.eu"
 linkedin: "https://www.linkedin.com/in/sebastian-krolzik/"
+resume: "/resume-sebastian-krolzik.pdf"
 
 page_title: "Sebastian Krolzik, Senior Storage Engineer"
 description: "Senior Storage Engineer at Adyen, 17 years in Linux infrastructure. Ceph: 30+ clusters in 10 countries, 2000+ servers, replication between data centers, S3, RBD and CephFS for thousands of users."
