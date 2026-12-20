@@ -25,7 +25,6 @@
       <div class="links">
         <a href="mailto:{{ hugo.Data.resume.email }}">{{ hugo.Data.resume.email }}</a>
         <a href="{{ hugo.Data.resume.linkedin }}">LinkedIn</a>
-        <a class="resume" href="{{ strings.TrimPrefix "/" hugo.Data.resume.resume | relURL }}">Resume (PDF)</a>
       </div>
     </aside>
 
@@ -47,7 +46,9 @@
             <p class="dates">{{ .dates }}</p>
           </div>
           {{ with .text }}
-          <p class="entry-text">{{ . }}</p>
+          {{ range (split (strings.TrimSpace .) "\n\n") }}
+          <p class="entry-text">{{ strings.TrimSpace . }}</p>
+          {{ end }}
           {{ end }}
         </article>
         {{ end }}
@@ -82,8 +83,6 @@
         </p>
         <p class="contact-links">
           <a href="{{ hugo.Data.resume.linkedin }}">LinkedIn</a>
-          <span class="sep" aria-hidden="true">/</span>
-          <a href="{{ strings.TrimPrefix "/" hugo.Data.resume.resume | relURL }}">Resume (PDF)</a>
         </p>
         <p class="contact-loc">{{ hugo.Data.resume.location }}</p>
       </section>
