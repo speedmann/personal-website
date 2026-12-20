@@ -4,11 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'pull_request' || github.event.action != 'closed' }}
     runs-on: krolzik-web
     steps:
       - name: Checkout
@@ -69,3 +70,12 @@ jobs:
             --data-binary @comment.json \
             "https://git.b8.lv/api/v1/repos/speedmann/personal-website/issues/$PR/comments"
           echo
+
+  cleanup:
+    if: ${{ github.event_name == 'pull_request' && github.event.action == 'closed' }}
+    runs-on: krolzik-web
+    steps:
+      - name: Remove preview directory
+        run: |
+          rm -rf "/var/www/beta.krolzik.eu/pr-${{ github.event.number }}"
+          echo "removed preview pr-${{ github.event.number }}"

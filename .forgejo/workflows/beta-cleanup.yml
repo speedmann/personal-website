@@ -1,0 +1,26 @@
+name: beta-cleanup
+
+on:
+  workflow_dispatch:
+
+jobs:
+  reset:
+    runs-on: krolzik-web
+    steps:
+      - name: Remove previews, write placeholder
+        run: |
+          rm -rf /var/www/beta.krolzik.eu/pr-*
+          cat > /var/www/beta.krolzik.eu/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>krolzik.eu previews</title>
+          <meta name="robots" content="noindex,nofollow">
+          </head>
+          <body>
+          </body>
+          </html>
+          HTML
+          echo "beta cleaned, placeholder written"
