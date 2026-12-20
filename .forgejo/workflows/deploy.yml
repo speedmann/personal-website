@@ -1,0 +1,36 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: krolzik-web
+    steps:
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+          REF: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+        run: |
+          rm -rf src && mkdir src && cd src
+          git init -q
+          git remote add origin "https://oauth2:${TOKEN}@git.b8.lv/speedmann/personal-website.git"
+          git fetch -q --depth 1 origin "$REF"
+          git checkout -q FETCH_HEAD
+      - name: Build and deploy
+        run: |
+          cd src
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            hugo --minify --baseURL https://beta.krolzik.eu
+            printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+            rsync -a --delete public/ /var/www/beta.krolzik.eu/
+            echo "preview deployed to https://beta.krolzik.eu/"
+          else
+            hugo --minify --baseURL https://krolzik.eu
+            rsync -a --delete public/ /var/www/krolzik.eu/
+            echo "production deployed to https://krolzik.eu/"
+          fi
