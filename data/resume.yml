@@ -1,0 +1,59 @@
+name: "Sebastian Krolzik"
+role: "Senior Storage Engineer"
+company: "Adyen"
+location: "Nieuwegein, the Netherlands"
+email: "website@krolzik.eu"
+linkedin: "https://www.linkedin.com/in/sebastian-krolzik/"
+resume: "/resume-sebastian-krolzik.pdf"
+
+page_title: "Sebastian Krolzik, Senior Storage Engineer"
+description: "Senior Storage Engineer at Adyen. Ceph storage, replication between data centers, S3 for hundreds of users."
+
+lead: "Ceph storage at Adyen. Multi-petabyte clusters, replication between data centers, S3 access for hundreds of users."
+
+about:
+  - "I started as an apprentice at METRO SYSTEMS in 2009, moved to their Linux team in 2012, and was an infrastructure architect at cc cloud from 2018 to 2023. Since April 2023 I work on storage at Adyen."
+  - "I prefer to write infrastructure down in Ansible, Terraform and Puppet. The part nobody automated is the part that breaks first."
+
+skills:
+  - ceph
+  - puppet
+  - terraform
+  - ansible
+  - AWS
+  - Python
+  - GitLab CI
+  - Prometheus
+  - Grafana
+  - Loki
+  - OpenStack
+
+jobs:
+  - title: "Senior Storage Engineer"
+    company: "Adyen"
+    url: "https://adyen.com"
+    dates: "April 2023 to present"
+    text: "Ceph storage for Adyen. I design and maintain multi-petabyte clusters, build cross-datacenter replication, and look after S3 access for hundreds of users. Health, performance, and the tuning that comes with them."
+  - title: "Infrastructure Architect"
+    company: "cc cloud GmbH"
+    url: "https://codecentric.cloud"
+    dates: "August 2018 to 2023"
+    text: "Infrastructure architect at cc cloud, a subsidiary of codecentric. I designed and implemented a fully automated Atlassian-as-a-Service platform, managed the network infrastructure and the SSO system, and supported colleagues on everything infrastructure related."
+  - title: "System Administrator"
+    company: "METRO SYSTEMS GmbH"
+    url: "https://metrosystems.net"
+    dates: "January 2012 to August 2018"
+    text: "Linux system administration at METRO SYSTEMS. I designed and maintained the server infrastructure, managed HP Bladecenters, and automated Red Hat installations. During the SAP insourcing I supplied a few hundred SUSE Linux VMs and blades to the project. Later I designed the on-premise OpenStack environments, first on SUSE Cloud 5 and then with OpenStack Ansible for installations around the globe."
+  - title: "Trainee, IT Specialist (System Integration)"
+    company: "METRO SYSTEMS GmbH"
+    url: "https://metrosystems.net"
+    dates: "August 2009 to January 2012"
+    text: ""
+
+education:
+  - title: "Fachabitur"
+    school: "Heinz-Nixdorf-Berufskolleg"
+    url: "https://hnbk.de"
+    dates: "2006 to 2009"
+
+looking: "Senior storage or infrastructure roles. I live in Nieuwegein, the Netherlands, and work in English and German."
