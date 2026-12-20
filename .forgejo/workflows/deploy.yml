@@ -27,12 +27,11 @@ jobs:
         run: |
           LOG="$PWD/deploy.log"
           rc=0
-          (
-            set -e
+          bash -e -c '
             cd src
             if [ "$EVENT" = "pull_request" ]; then
               hugo --minify --baseURL https://beta.krolzik.eu
-              printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+              printf "User-agent: *\nDisallow: /\n" > public/robots.txt
               rsync -a --delete public/ /var/www/beta.krolzik.eu/
               echo "preview deployed to https://beta.krolzik.eu/"
             else
@@ -40,7 +39,7 @@ jobs:
               rsync -a --delete public/ /var/www/krolzik.eu/
               echo "production deployed to https://krolzik.eu/"
             fi
-          ) > "$LOG" 2>&1 || rc=$?
+          ' > "$LOG" 2>&1 || rc=$?
           cat "$LOG"
           exit $rc
       - name: Comment the preview link
