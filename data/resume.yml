@@ -37,19 +37,19 @@ jobs:
     url: "https://adyen.com"
     dates: "April 2023 to present"
     text: |
-      I designed and deployed most of Adyen's Ceph clusters myself. I built the Ceph multi-site setup with asynchronous replication between data centers, and migrated OSDs from unencrypted to encrypted disks under live production load. I implemented server-side encryption (SSE) for Ceph S3, wrote the documentation, and trained users across the company. I am currently building an automation platform for in-place OS upgrades from version 8 to 9 without downtime, and splitting one large cluster into one cluster per service, migrating its S3, RBD and CephFS workloads.
+      I designed and deployed most of Adyen's clusters myself. I also set up Ceph's multi-site replication between data centers, migrated OSDs from unencrypted to encrypted disks under live production load, implemented server-side encryption (SSE) for the S3 service, documented it, and trained users across the company. Currently I am building an automation platform for in-place OS upgrades from version 8 to 9 without downtime, and splitting a single shared cluster into one per service, including its S3, RBD and CephFS workloads.
 
       I wrote and tested the patching playbooks used across the fleet: cluster health checks, RADOS gateway draining, and end-to-end verification before a node returns to service. I have also deployed Pure Storage, Dell and Hitachi arrays in Japan and India, and mentored junior engineers on those deployments, several of whom went on to lead their first assignment abroad.
   - title: "Infrastructure Architect"
     company: "cc cloud GmbH"
     url: "https://codecentric.cloud"
     dates: "August 2018 to March 2023"
-    text: "Infrastructure architect at cc cloud, a subsidiary of codecentric. I designed and implemented a fully automated Atlassian-as-a-Service platform, managed the network infrastructure and the SSO system, and supported colleagues on everything infrastructure related."
+    text: "cc cloud is a subsidiary of codecentric. I designed and implemented a fully automated Atlassian-as-a-Service platform, managed the network infrastructure and the SSO system, and supported colleagues on infrastructure questions."
   - title: "System Administrator"
     company: "METRO SYSTEMS GmbH"
     url: "https://metrosystems.net"
     dates: "January 2012 to August 2018"
-    text: "Linux system administration at METRO SYSTEMS. I designed and maintained the server infrastructure, managed HP Bladecenters, and automated Red Hat installations. During the SAP insourcing I supplied a few hundred SUSE Linux VMs and blades to the project. Later I designed the on-premise OpenStack environments, first on SUSE Cloud 5 and then with OpenStack Ansible for installations around the globe."
+    text: "I designed and maintained the server infrastructure, managed HP Bladecenters, and automated Red Hat installations. During the SAP insourcing I supplied a few hundred SUSE Linux VMs and blades to the project. Later I designed the on-premise OpenStack environments, first on SUSE Cloud 5 and then with OpenStack Ansible for installations around the globe."
   - title: "Trainee, IT Specialist (System Integration)"
     company: "METRO SYSTEMS GmbH"
     url: "https://metrosystems.net"
@@ -62,4 +62,4 @@ education:
     url: "https://hnbk.de"
     dates: "2006 to 2009"
 
-looking: "Senior storage or infrastructure roles. I want to stay hands-on: no team lead, more technical depth. I live in the Randstad region, the Netherlands, and work in English and German."
+looking: "Senior storage or infrastructure roles. I want to stay hands-on: no team lead, more technical depth. I work in English and German."
