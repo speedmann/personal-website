@@ -33,7 +33,7 @@ jobs:
     company: "Adyen"
     url: "https://adyen.com"
     dates: "April 2023 to present"
-    text: "Ceph storage for Adyen: 30+ clusters in 10 countries, 2000+ servers, the biggest past 5 PB. I design and maintain them, build cross-datacenter replication, and look after S3 access for thousands of users across every department of the company. Health, performance, and the tuning that comes with them."
+    text: "Ceph storage for Adyen: 30+ clusters in 10 countries, 2000+ servers, the largest beyond 5 PB. I design and maintain them, build cross-datacenter replication, and look after S3 access for thousands of users across every department of the company. Health, performance, and the tuning that comes with them."
   - title: "Infrastructure Architect"
     company: "cc cloud GmbH"
     url: "https://codecentric.cloud"
