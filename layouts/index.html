@@ -76,7 +76,10 @@
 
       <section class="section contact" aria-labelledby="contact">
         <h2 id="contact">Contact</h2>
-        <p class="contact-mail"><a href="mailto:{{ hugo.Data.resume.email }}">{{ hugo.Data.resume.email }}</a></p>
+        <p class="contact-mail">
+          <a href="mailto:{{ hugo.Data.resume.email }}">{{ hugo.Data.resume.email }}</a>
+          <button type="button" class="copy" data-copy="{{ hugo.Data.resume.email }}" aria-label="Copy email address">Copy</button>
+        </p>
         <p class="contact-links">
           <a href="{{ hugo.Data.resume.linkedin }}">LinkedIn</a>
           <span class="sep" aria-hidden="true">/</span>
@@ -86,5 +89,34 @@
       </section>
     </main>
   </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll(".copy");
+      Array.prototype.forEach.call(buttons, function (button) {
+        button.addEventListener("click", function () {
+          var text = button.getAttribute("data-copy");
+          var done = function () {
+            button.textContent = "Copied";
+            window.setTimeout(function () { button.textContent = "Copy"; }, 1600);
+          };
+          var fallback = function () {
+            var field = document.createElement("textarea");
+            field.value = text;
+            document.body.appendChild(field);
+            field.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            field.remove();
+            done();
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
