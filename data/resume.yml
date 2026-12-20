@@ -7,9 +7,9 @@ linkedin: "https://www.linkedin.com/in/sebastian-krolzik/"
 resume: "/resume-sebastian-krolzik.pdf"
 
 page_title: "Sebastian Krolzik, Senior Storage Engineer"
-description: "Senior Storage Engineer at Adyen. Ceph storage, replication between data centers, S3 for hundreds of users."
+description: "Senior Storage Engineer at Adyen. Ceph storage: 30+ clusters in 10 countries, 2000+ servers, replication between data centers, S3 for thousands of users."
 
-lead: "Ceph storage at Adyen. Multi-petabyte clusters, replication between data centers, S3 access for hundreds of users."
+lead: "Ceph storage at Adyen. 30+ clusters in 10 countries, 2000+ servers, the largest beyond 5 PB. S3 access for thousands of users."
 
 about:
   - "I started as an apprentice at METRO SYSTEMS in 2009, moved to their Linux team in 2012, and was an infrastructure architect at cc cloud from 2018 to 2023. Since April 2023 I work on storage at Adyen."
@@ -33,7 +33,7 @@ jobs:
     company: "Adyen"
     url: "https://adyen.com"
     dates: "April 2023 to present"
-    text: "Ceph storage for Adyen. I design and maintain multi-petabyte clusters, build cross-datacenter replication, and look after S3 access for hundreds of users. Health, performance, and the tuning that comes with them."
+    text: "Ceph storage for Adyen: 30+ clusters in 10 countries, 2000+ servers, the biggest past 5 PB. I design and maintain them, build cross-datacenter replication, and look after S3 access for thousands of users across every department of the company. Health, performance, and the tuning that comes with them."
   - title: "Infrastructure Architect"
     company: "cc cloud GmbH"
     url: "https://codecentric.cloud"
