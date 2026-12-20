@@ -22,15 +22,49 @@ jobs:
           git fetch -q --depth 1 origin "$REF"
           git checkout -q FETCH_HEAD
       - name: Build and deploy
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
-          cd src
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            hugo --minify --baseURL https://beta.krolzik.eu
-            printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
-            rsync -a --delete public/ /var/www/beta.krolzik.eu/
-            echo "preview deployed to https://beta.krolzik.eu/"
-          else
-            hugo --minify --baseURL https://krolzik.eu
-            rsync -a --delete public/ /var/www/krolzik.eu/
-            echo "production deployed to https://krolzik.eu/"
-          fi
+          LOG="$PWD/deploy.log"
+          rc=0
+          {
+            cd src
+            if [ "$EVENT" = "pull_request" ]; then
+              hugo --minify --baseURL https://beta.krolzik.eu
+              printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+              rsync -a --delete public/ /var/www/beta.krolzik.eu/
+              echo "preview deployed to https://beta.krolzik.eu/"
+            else
+              hugo --minify --baseURL https://krolzik.eu
+              rsync -a --delete public/ /var/www/krolzik.eu/
+              echo "production deployed to https://krolzik.eu/"
+            fi
+          } > "$LOG" 2>&1 || rc=$?
+          cat "$LOG"
+          exit $rc
+      - name: Comment the preview link
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+          SHA: ${{ github.sha }}
+        run: |
+          printf '{"body":"Preview: https://beta.krolzik.eu/ (commit %s)"}' "${SHA:0:7}" > comment.json
+          curl -sS -X POST -H "Authorization: token $TOKEN" -H "Content-Type: application/json" \
+            --data-binary @comment.json \
+            "https://git.b8.lv/api/v1/repos/speedmann/personal-website/issues/$PR/comments"
+          echo
+      - name: Comment the failure log
+        if: ${{ github.event_name == 'pull_request' && failure() }}
+        env:
+          TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+          SHA: ${{ github.sha }}
+          RUN: ${{ github.run_number }}
+        run: |
+          ESC=$(tail -n 30 deploy.log 2>/dev/null | sed -e 's/[\\"]//g' -e 's/\r$//' | awk '{printf "    %s\\n", $0}')
+          printf '{"body":"Preview deploy failed for %s. Run log: https://git.b8.lv/speedmann/personal-website/actions/runs/%s\\n\\n%s"}' "${SHA:0:7}" "$RUN" "$ESC" > comment.json
+          curl -sS -X POST -H "Authorization: token $TOKEN" -H "Content-Type: application/json" \
+            --data-binary @comment.json \
+            "https://git.b8.lv/api/v1/repos/speedmann/personal-website/issues/$PR/comments"
+          echo
