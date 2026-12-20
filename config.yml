@@ -1,7 +1,7 @@
 
 
 baseURL: "https://krolzik.eu"
-languageCode: "en-us"
+locale: "en-us"
 title: "Sebastian Krolzik, System Architect"
 theme: hugo-profile
 
@@ -202,7 +202,7 @@ params:
         featuredLink:
           enable: false
           url: "https://example.com"
-        content: |
+        content: ""
 
   # Education
   education:
@@ -295,7 +295,6 @@ params:
     email: website@krolzik.eu
     btnName: Mail me
 
-  footer:
   footer:
     recentPosts:
       enable: false
