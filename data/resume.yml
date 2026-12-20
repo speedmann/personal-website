@@ -37,7 +37,7 @@ jobs:
     url: "https://adyen.com"
     dates: "April 2023 to present"
     text: |
-      I designed and deployed most of these clusters myself. I built the Ceph multi-site setup with asynchronous replication between data centers, and migrated OSDs from unencrypted to encrypted disks under live production load. I introduced Ceph S3, wrote its documentation, and trained users across the company. I am currently building an automation platform for in-place OS upgrades from version 8 to 9 without downtime, and splitting one large cluster into one cluster per service, migrating its S3, RBD and CephFS workloads.
+      I designed and deployed most of Adyen's Ceph clusters myself. I built the Ceph multi-site setup with asynchronous replication between data centers, and migrated OSDs from unencrypted to encrypted disks under live production load. I introduced Ceph S3, wrote its documentation, and trained users across the company. I am currently building an automation platform for in-place OS upgrades from version 8 to 9 without downtime, and splitting one large cluster into one cluster per service, migrating its S3, RBD and CephFS workloads.
 
       I wrote and tested the patching playbooks used across the fleet: cluster health checks, RADOS gateway draining, and end-to-end verification before a node returns to service. I have also deployed Pure Storage, Dell and Hitachi arrays in Japan and India, and mentored junior engineers on those deployments, several of whom went on to lead their first assignment abroad.
   - title: "Infrastructure Architect"
