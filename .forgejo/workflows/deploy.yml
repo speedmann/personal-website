@@ -27,7 +27,8 @@ jobs:
         run: |
           LOG="$PWD/deploy.log"
           rc=0
-          {
+          (
+            set -e
             cd src
             if [ "$EVENT" = "pull_request" ]; then
               hugo --minify --baseURL https://beta.krolzik.eu
@@ -39,7 +40,7 @@ jobs:
               rsync -a --delete public/ /var/www/krolzik.eu/
               echo "production deployed to https://krolzik.eu/"
             fi
-          } > "$LOG" 2>&1 || rc=$?
+          ) > "$LOG" 2>&1 || rc=$?
           cat "$LOG"
           exit $rc
       - name: Comment the preview link
