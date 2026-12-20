@@ -11,7 +11,7 @@ description: "Senior Storage Engineer at Adyen, 17 years in Linux infrastructure
 lead: "17 years in Linux infrastructure. Ceph at Adyen: 30+ clusters in 10 countries, 2000+ servers, the largest beyond 5 PB. S3, RBD and CephFS for thousands of users."
 
 about:
-  - "I have been in Linux infrastructure for 17 years. I started as an apprentice at METRO SYSTEMS in 2009, moved to their Linux team in 2012, and was an infrastructure architect at cc cloud from August 2018 to March 2023. Since April 2023 I work on storage at Adyen."
+  - "I started as an apprentice at METRO SYSTEMS in 2009, moved to their Linux team in 2012, and was an infrastructure architect at cc cloud from August 2018 to March 2023. Since April 2023 I work on storage at Adyen."
   - "I prefer to write infrastructure down in Ansible, Terraform and Puppet. The part nobody automated is the part that breaks first."
 
 skills:
