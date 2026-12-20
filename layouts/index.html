@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ hugo.Data.resume.page_title }}</title>
+  <meta name="description" content="{{ hugo.Data.resume.description }}">
+  <link rel="icon" href="{{ "fav.png" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/split.css" | relURL }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>{{ hugo.Data.resume.name }}</h1>
+      <p class="role">{{ hugo.Data.resume.role }}</p>
+      <p class="loc">{{ hugo.Data.resume.location }}</p>
+
+      <div class="looking">
+        <h2>What I am looking for</h2>
+        <p>{{ hugo.Data.resume.looking }}</p>
+      </div>
+
+      <div class="links">
+        <a href="mailto:{{ hugo.Data.resume.email }}">{{ hugo.Data.resume.email }}</a>
+        <a href="{{ hugo.Data.resume.linkedin }}">LinkedIn</a>
+        <a class="resume" href="{{ strings.TrimPrefix "/" hugo.Data.resume.resume | relURL }}">Resume (PDF)</a>
+      </div>
+    </aside>
+
+    <main id="main" class="main">
+      <section class="section about" aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p class="lede">{{ hugo.Data.resume.lead }}</p>
+        {{ range hugo.Data.resume.about }}
+        <p>{{ . }}</p>
+        {{ end }}
+      </section>
+
+      <section class="section" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        {{ range hugo.Data.resume.jobs }}
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a href="{{ .url }}">{{ .company }}</a><span class="entry-title">{{ .title }}</span></h3>
+            <p class="dates">{{ .dates }}</p>
+          </div>
+          {{ with .text }}
+          <p class="entry-text">{{ . }}</p>
+          {{ end }}
+        </article>
+        {{ end }}
+      </section>
+
+      <section class="section" aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <ul class="skills">
+          {{ range hugo.Data.resume.skills }}
+          <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        {{ range hugo.Data.resume.education }}
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a href="{{ .url }}">{{ .school }}</a><span class="entry-title">{{ .title }}</span></h3>
+            <p class="dates">{{ .dates }}</p>
+          </div>
+        </article>
+        {{ end }}
+      </section>
+
+      <section class="section contact" aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p class="contact-mail"><a href="mailto:{{ hugo.Data.resume.email }}">{{ hugo.Data.resume.email }}</a></p>
+        <p class="contact-links">
+          <a href="{{ hugo.Data.resume.linkedin }}">LinkedIn</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="{{ strings.TrimPrefix "/" hugo.Data.resume.resume | relURL }}">Resume (PDF)</a>
+        </p>
+        <p class="contact-loc">{{ hugo.Data.resume.location }}</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
